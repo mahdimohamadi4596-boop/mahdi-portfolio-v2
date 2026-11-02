@@ -278,7 +278,8 @@ const ideas = [
 
 
 
-  {
+
+{
     id: "rag-in-ai-products",
     date: "2026",
     image: "assets\\images\\idea\\RAG-cover.jpg",
@@ -287,24 +288,66 @@ const ideas = [
       fa: "تأثیر سیستم‌های RAG در محصولات AI"
     },
     description: {
-      en: "How can RAG give language models access to private data and make AI systems more useful?",
-      fa: "چطور می‌توان با استفاده از RAG، اطلاعات اختصاصی را در اختیار مدل‌های زبانی قرار داد و کاربردپذیری سیستم‌های AI را افزایش داد؟"
+      en: "How can RAG connect language models to private and up-to-date information, making AI products more useful and reliable?",
+      fa: "چطور RAG می‌تواند مدل‌های زبانی را به اطلاعات اختصاصی و به‌روز متصل کند و محصولات هوش مصنوعی را کاربردی‌تر و قابل‌اعتمادتر سازد؟"
     },
     content: {
       en: [
-        { heading: "Introduction", text: "Language models on their own don't always have access to a business's private or up-to-date information. RAG can retrieve relevant information from an external source and provide it to the model at the moment of generating a response." },
-        { heading: "What problem does RAG solve?", text: "Instead of putting all the information directly into the model, the required documents and data can be kept in a retrieval system, and the relevant parts can be found when the user makes a request." },
-        { heading: "Use in products", text: "This architecture can be used in enterprise assistants, Q&A systems, knowledge bases, and many other AI products." },
-        { heading: "My take", text: "In my view, the value of RAG isn't just \"giving the model more information\" — it's designing a controllable system for the model's access to relevant information." }
+        {
+          heading: "Introduction",
+          text: "Large Language Models (LLMs) can understand and generate human-like text, but their knowledge has limitations. They may not have access to a business's private documents, internal data, or the latest information. Retrieval-Augmented Generation (RAG) addresses this limitation by retrieving relevant information from external sources and providing it to the model when generating a response."
+        },
+        {
+          heading: "What problem does RAG solve?",
+          text: "Instead of trying to store all information inside the model, RAG keeps documents and data in external knowledge sources. When a user asks a question, the system searches for relevant information, retrieves the most useful parts, and sends them to the LLM as additional context. This allows the model to generate answers based on information that may not have been included in its original training data."
+        },
+        {
+          heading: "How does RAG work?",
+          text: "A typical RAG pipeline has three main stages: Retrieval, Augmentation, and Generation. First, the system searches its knowledge base for information related to the user's question. Then, the retrieved content is added to the prompt as context. Finally, the language model uses both the question and the retrieved information to generate an answer. Techniques such as embeddings and vector databases can help find information based on meaning rather than just exact keywords."
+        },
+        {
+          heading: "Use in AI products",
+          text: "RAG can be used in many AI products, including enterprise assistants, customer support systems, document analysis tools, and intelligent knowledge bases. For example, an AI assistant inside a company can answer employee questions using internal documents and policies instead of relying only on its general knowledge. This makes it possible to build AI products around specific users, businesses, and information sources."
+        },
+        {
+          heading: "Benefits and limitations",
+          text: "RAG provides several benefits: access to private and up-to-date information, reduced need for model retraining, and more context-aware responses. However, it also has limitations. If the retrieval system finds irrelevant or incomplete information, the model may still produce incorrect answers. Therefore, the quality of the data, retrieval process, and system architecture all play important roles in the final result."
+        },
+        {
+          heading: "My take",
+          text: "In my view, the value of RAG isn't just giving a model more information. Its real value is creating a controlled connection between language models and external knowledge. This makes RAG more than a technical feature; it becomes an important part of designing practical AI products."
+        }
       ],
       fa: [
-        { heading: "مقدمه", text: "مدل‌های زبانی به‌تنهایی همیشه به اطلاعات اختصاصی یا به‌روز یک کسب‌وکار دسترسی ندارند. RAG می‌تواند با بازیابی اطلاعات مرتبط از یک منبع خارجی، این اطلاعات را در زمان تولید پاسخ در اختیار مدل قرار دهد." },
-        { heading: "RAG چه مشکلی را حل می‌کند؟", text: "به جای اینکه همه اطلاعات را مستقیماً داخل مدل قرار دهیم، می‌توان اسناد و داده‌های موردنیاز را در یک سیستم بازیابی نگهداری کرد و هنگام درخواست کاربر، بخش‌های مرتبط را پیدا کرد." },
-        { heading: "کاربرد در محصولات", text: "این معماری می‌تواند در دستیارهای سازمانی، سیستم‌های پرسش‌وپاسخ، پایگاه دانش و بسیاری از محصولات AI مورد استفاده قرار بگیرد." },
-        { heading: "دیدگاه", text: "به نظر من ارزش RAG فقط در «دادن اطلاعات بیشتر به مدل» نیست؛ بلکه در طراحی یک سیستم قابل‌کنترل برای دسترسی مدل به اطلاعات مرتبط است." }
+        {
+          heading: "مقدمه",
+          text: "مدل‌های زبانی بزرگ (LLMs) توانایی درک و تولید متن شبیه به انسان را دارند، اما دانش آن‌ها محدودیت‌هایی دارد. این مدل‌ها ممکن است به اسناد خصوصی، داده‌های داخلی یک کسب‌وکار یا جدیدترین اطلاعات دسترسی نداشته باشند. تولید تقویت‌شده با بازیابی (RAG) برای رفع این محدودیت از طریق بازیابی اطلاعات مرتبط از منابع خارجی و ارائه آن‌ها به مدل هنگام تولید پاسخ استفاده می‌شود."
+        },
+        {
+          heading: "RAG چه مشکلی را حل می‌کند؟",
+          text: "به جای اینکه تمام اطلاعات را داخل خود مدل ذخیره کنیم، RAG اسناد و داده‌ها را در منابع دانش خارجی نگهداری می‌کند. هنگامی که کاربر سؤالی مطرح می‌کند، سیستم اطلاعات مرتبط را جست‌وجو کرده، بخش‌های مفیدتر را بازیابی می‌کند و به‌عنوان زمینه (Context) در اختیار مدل زبانی قرار می‌دهد. به این ترتیب، مدل می‌تواند براساس اطلاعاتی پاسخ دهد که ممکن است در داده‌های آموزشی اولیه آن وجود نداشته باشند."
+        },
+        {
+          heading: "RAG چگونه کار می‌کند؟",
+          text: "یک فرایند معمول RAG از سه مرحله اصلی تشکیل می‌شود: بازیابی (Retrieval)، تقویت (Augmentation) و تولید (Generation). ابتدا سیستم در پایگاه دانش خود به دنبال اطلاعات مرتبط با سؤال کاربر می‌گردد. سپس محتوای بازیابی‌شده به‌عنوان زمینه به ورودی مدل اضافه می‌شود. در نهایت، مدل زبانی با استفاده از سؤال و اطلاعات بازیابی‌شده، پاسخ را تولید می‌کند. تکنیک‌هایی مانند Embedding و پایگاه‌های داده برداری (Vector Database) به سیستم کمک می‌کنند تا اطلاعات را براساس معنا، نه فقط کلمات دقیق، پیدا کند."
+        },
+        {
+          heading: "کاربرد در محصولات AI",
+          text: "RAG در محصولات هوش مصنوعی مختلفی مانند دستیارهای سازمانی، سیستم‌های پشتیبانی مشتری، ابزارهای تحلیل اسناد و پایگاه‌های دانش هوشمند کاربرد دارد. برای مثال، یک دستیار هوشمند درون یک شرکت می‌تواند با استفاده از اسناد و قوانین داخلی به سؤالات کارکنان پاسخ دهد، به جای اینکه فقط به دانش عمومی خود متکی باشد. این قابلیت امکان ساخت محصولات هوش مصنوعی متناسب با کاربران، کسب‌وکارها و منابع اطلاعاتی مشخص را فراهم می‌کند."
+        },
+        {
+          heading: "مزایا و محدودیت‌ها",
+          text: "RAG مزایای مختلفی دارد؛ از جمله دسترسی به اطلاعات اختصاصی و به‌روز، کاهش نیاز به آموزش مجدد مدل و تولید پاسخ‌های آگاه‌تر نسبت به زمینه سؤال. با این حال، محدودیت‌هایی نیز دارد. اگر سیستم بازیابی اطلاعات نامرتبط یا ناقصی پیدا کند، مدل همچنان ممکن است پاسخ نادرستی تولید کند. بنابراین کیفیت داده‌ها، فرایند بازیابی و معماری سیستم، همگی در نتیجه نهایی نقش مهمی دارند."
+        },
+        {
+          heading: "دیدگاه من",
+          text: "به نظر من ارزش واقعی RAG فقط در اضافه کردن اطلاعات بیشتر به یک مدل نیست؛ بلکه در ایجاد یک ارتباط کنترل‌شده میان مدل‌های زبانی و منابع دانش خارجی است. همین ویژگی باعث می‌شود RAG چیزی فراتر از یک قابلیت فنی باشد و به یکی از بخش‌های مهم طراحی محصولات کاربردی هوش مصنوعی تبدیل شود."
+        }
       ]
     }
   },
+
+
 
 
 
@@ -317,24 +360,65 @@ const ideas = [
       fa: "AI Agent؛ فراتر از یک Chatbot"
     },
     description: {
-      en: "When a language model doesn't just answer, but can interact with tools, the idea of an AI agent begins.",
-      fa: "وقتی یک مدل زبانی فقط پاسخ نمی‌دهد و می‌تواند با ابزارها تعامل کند، مفهوم AI Agent وارد می‌شود."
+      en: "How do AI agents move beyond generating text to making decisions, using tools, and performing real-world tasks?",
+      fa: "چگونه AI Agentها از تولید متن فراتر می‌روند و با تصمیم‌گیری، استفاده از ابزارها و اجرای عملیات، وظایف واقعی را انجام می‌دهند؟"
     },
     content: {
       en: [
-        { heading: "Introduction", text: "A chatbot usually takes a user's input and generates a text reply. An AI agent, however, can also use defined tools to actually carry out a task." },
-        { heading: "From answering to doing", text: "For example, an agent can analyze a user's request, choose the right tool, and check the result of running it. In a file management agent, a user can ask to read, create, or manage a file, and the agent performs the action using its defined tools." },
-        { heading: "Why tool calling matters", text: "The model shouldn't have direct access to the whole system on its own. Well-defined tools can constrain the agent's scope and make its actions more predictable." },
-        { heading: "My take", text: "For me, the real difference between an agent and a chatbot is that an agent doesn't just talk about doing something — within a defined boundary, it can actually act to do it." }
+        {
+          heading: "Introduction",
+          text: "A traditional chatbot receives a user's message and generates a response based on its language model. An AI Agent goes a step further. It can analyze a request, make decisions, use external tools, and perform actions to achieve a specific goal. In simple terms, a chatbot mainly communicates, while an agent can also take action."
+        },
+        {
+          heading: "From answering to doing",
+          text: "The main difference becomes clear when we look at practical tasks. A chatbot can explain how to organize files, but an AI Agent with the right tools can actually scan folders, find documents, and organize them. It can break a task into smaller steps, choose the appropriate tools, and evaluate the results. This turns a language model from a simple conversational interface into part of a system that can perform useful operations."
+        },
+        {
+          heading: "How does an AI Agent work?",
+          text: "A typical AI Agent follows a continuous cycle. First, it receives and analyzes the user's request. Then, it decides what action is needed and selects an appropriate tool. The tool executes the operation and returns its result to the agent. Finally, the agent evaluates the result and decides whether the task is complete or another action is required. This cycle can repeat until the goal is achieved or the agent needs more information from the user."
+        },
+        {
+          heading: "Why Tool Calling matters",
+          text: "Tool Calling allows a language model to interact with external functions and services through predefined interfaces. Instead of giving the model unrestricted access to the entire system, developers define specific tools with clear inputs, outputs, and permissions. This makes the agent's capabilities more controlled, predictable, and easier to test. For sensitive operations, explicit user confirmation should also be required."
+        },
+        {
+          heading: "Where are AI Agents used?",
+          text: "AI Agents can be used in many areas, such as software development, customer support, research, workflow automation, and file management. For example, a coding agent can inspect source code, identify errors, modify files, and run tests. A file management agent can search documents, summarize their content, and perform approved file operations. Their usefulness depends on how well their tools, permissions, and decision-making processes are designed."
+        },
+        {
+          heading: "My take",
+          text: "For me, the real difference between an AI Agent and a chatbot isn't simply the ability to use tools. It's the ability to connect reasoning, decision-making, and action within a controlled system. A useful agent should not only perform tasks, but also understand its limitations, handle failures, and know when to ask the user for clarification or permission."
+        }
       ],
       fa: [
-        { heading: "مقدمه", text: "یک Chatbot معمولاً ورودی کاربر را دریافت می‌کند و پاسخ متنی تولید می‌کند. اما یک AI Agent می‌تواند علاوه بر تولید پاسخ، از ابزارهای مشخص برای انجام یک کار استفاده کند." },
-        { heading: "از پاسخ دادن تا انجام دادن", text: "برای مثال، یک Agent می‌تواند درخواست کاربر را تحلیل کند، ابزار مناسب را انتخاب کند و نتیجه اجرای آن ابزار را بررسی کند. در یک File Management Agent، کاربر می‌تواند درخواست‌هایی مثل خواندن، ایجاد یا مدیریت یک فایل را مطرح کند و Agent با استفاده از ابزارهای تعریف‌شده این عملیات را انجام دهد." },
-        { heading: "چرا Tool Calling مهم است؟", text: "مدل به‌تنهایی نباید مستقیماً به تمام سیستم دسترسی داشته باشد. ابزارهای مشخص می‌توانند محدوده کاری Agent را کنترل کنند و اجرای عملیات را قابل‌پیش‌بینی‌تر کنند." },
-        { heading: "دیدگاه", text: "برای من، تفاوت اصلی Agent با یک Chatbot در این است که Agent فقط درباره انجام یک کار صحبت نمی‌کند؛ بلکه می‌تواند در یک محدوده مشخص، برای انجام آن کار اقدام کند." }
+        {
+          heading: "مقدمه",
+          text: "یک چت‌بات سنتی پیام کاربر را دریافت می‌کند و براساس مدل زبانی خود پاسخی تولید می‌کند. اما یک AI Agent یک قدم فراتر می‌رود. این سیستم می‌تواند درخواست را تحلیل کند، تصمیم بگیرد، از ابزارهای خارجی استفاده کند و برای رسیدن به یک هدف مشخص اقداماتی انجام دهد. به زبان ساده، یک چت‌بات عمدتاً ارتباط برقرار می‌کند، اما یک Agent علاوه بر آن می‌تواند اقدام هم انجام دهد."
+        },
+        {
+          heading: "از پاسخ دادن تا انجام دادن",
+          text: "تفاوت اصلی زمانی مشخص می‌شود که به وظایف عملی نگاه کنیم. یک چت‌بات می‌تواند روش مرتب‌سازی فایل‌ها را توضیح دهد، اما یک AI Agent با ابزارهای مناسب می‌تواند واقعاً پوشه‌ها را بررسی کند، اسناد را پیدا کند و آن‌ها را مرتب‌سازی کند. همچنین می‌تواند یک وظیفه را به مراحل کوچک‌تر تقسیم کند، ابزارهای مناسب را انتخاب کند و نتایج را ارزیابی کند. به این ترتیب، مدل زبانی از یک رابط گفت‌وگوی ساده به بخشی از سیستمی تبدیل می‌شود که قادر به انجام عملیات کاربردی است."
+        },
+        {
+          heading: "یک AI Agent چگونه کار می‌کند؟",
+          text: "یک AI Agent معمولاً از یک چرخه پیوسته پیروی می‌کند. ابتدا درخواست کاربر را دریافت و تحلیل می‌کند. سپس تصمیم می‌گیرد چه اقدامی لازم است و ابزار مناسب را انتخاب می‌کند. ابزار عملیات موردنظر را اجرا کرده و نتیجه را به Agent برمی‌گرداند. در نهایت، Agent نتیجه را ارزیابی می‌کند و تصمیم می‌گیرد که آیا وظیفه کامل شده یا به اقدام دیگری نیاز دارد. این چرخه می‌تواند تا رسیدن به هدف یا زمانی که Agent به اطلاعات بیشتری از کاربر نیاز دارد، تکرار شود."
+        },
+        {
+          heading: "چرا Tool Calling مهم است؟",
+          text: "قابلیت Tool Calling به مدل زبانی اجازه می‌دهد از طریق رابط‌های از پیش تعریف‌شده با توابع و سرویس‌های خارجی تعامل کند. به جای اینکه دسترسی نامحدود به کل سیستم در اختیار مدل قرار بگیرد، توسعه‌دهندگان ابزارهایی با ورودی، خروجی و مجوزهای مشخص تعریف می‌کنند. این روش باعث می‌شود قابلیت‌های Agent کنترل‌پذیرتر، قابل‌پیش‌بینی‌تر و آزمایش آن‌ها آسان‌تر باشد. همچنین برای عملیات حساس باید تأیید صریح کاربر دریافت شود."
+        },
+        {
+          heading: "AI Agentها کجا استفاده می‌شوند؟",
+          text: "AI Agentها در حوزه‌های مختلفی مانند توسعه نرم‌افزار، پشتیبانی مشتری، تحقیقات، خودکارسازی فرایندها و مدیریت فایل کاربرد دارند. برای مثال، یک Coding Agent می‌تواند کدهای پروژه را بررسی کند، خطاها را شناسایی کند، فایل‌ها را تغییر دهد و تست‌ها را اجرا کند. یک File Management Agent نیز می‌تواند اسناد را جست‌وجو کند، محتوای آن‌ها را خلاصه کند و عملیات مجاز روی فایل‌ها را انجام دهد. میزان کاربردپذیری این سیستم‌ها به طراحی صحیح ابزارها، مجوزها و فرایند تصمیم‌گیری آن‌ها بستگی دارد."
+        },
+        {
+          heading: "دیدگاه من",
+          text: "از نظر من، تفاوت واقعی یک AI Agent با چت‌بات صرفاً در توانایی استفاده از ابزارها نیست؛ بلکه در توانایی ترکیب استدلال، تصمیم‌گیری و اقدام در قالب یک سیستم کنترل‌شده است. یک Agent کاربردی باید علاوه بر انجام وظایف، محدودیت‌های خود را بشناسد، با خطاها برخورد کند و بداند چه زمانی برای دریافت توضیحات یا مجوز بیشتر باید از کاربر سؤال کند."
+        }
       ]
     }
-  }
+  },
+
 
 
 
