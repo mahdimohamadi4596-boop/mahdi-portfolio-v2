@@ -7,6 +7,8 @@ const ideas = [
   {
     id: "python-ai-coding-mentor",
     date: "2026",
+    type: "project",
+    tags: ["agents", "python", "dev-tools", "education"],
     image: "assets\\images\\idea\\ai-coding-mentor-cover.jpg",
     title: {
       en: "Python AI Coding Mentor",
@@ -147,6 +149,8 @@ const ideas = [
   {
     id: "file-management-agent",
     date: "2026",
+    type: "project",
+    tags: ["agents", "automation", "python"],
     image: "assets\\images\\idea\\file-agent-cover.jpg",
     title: {
       en: "AI File Management Agent",
@@ -282,6 +286,8 @@ const ideas = [
 {
     id: "rag-in-ai-products",
     date: "2026",
+    type: "article",
+    tags: ["rag", "llm"],
     image: "assets\\images\\idea\\RAG-cover.jpg",
     title: {
       en: "The Impact of RAG in AI Products",
@@ -354,6 +360,8 @@ const ideas = [
   {
     id: "ai-agent-beyond-chatbot",
     date: "2026",
+    type: "article",
+    tags: ["agents", "llm", "automation"],
     image: "assets\\images\\idea\\ai-agent-cover.jpg",
     title: {
       en: "AI Agents: Beyond a Chatbot",
@@ -424,7 +432,81 @@ const ideas = [
 
 ];
 
-const ideasUI = {
-    en: { pageTitle: "Ideas", pageSubtitle: "Thoughts, technical notes, and perspectives on AI and technology.", readMore: "Read More", back: "All Ideas", notFound: "This idea wasn't found.", share: "Share", shareTelegram: "Telegram", shareCopy: "Copy Link", shareNative: "More options…", copied: "Link copied" },
-      fa: { pageTitle: "ایده‌ها", pageSubtitle: "دیدگاه‌ها، یادداشت‌های فنی و تحلیل‌های من درباره هوش مصنوعی و تکنولوژی.", readMore: "بیشتر بخوانید", back: "همه ایده‌ها", notFound: "این ایده پیدا نشد.", share: "اشتراک‌گذاری", shareTelegram: "تلگرام", shareCopy: "کپی لینک", shareNative: "گزینه‌های بیشتر…", copied: "لینک کپی شد" }
+// نوع‌ها و تگ‌ها: برای مقاله‌ی جدید فقط کلید (key) رو توی type و tags بذار.
+// تگ جدید؟ یک خط به ideaTags اضافه کن؛ چیپ فیلتر خودش ساخته میشه.
+const ideaTypes = {
+  article: { en: "Article", fa: "مقاله" },
+  project: { en: "Project Idea", fa: "ایده‌ی پروژه" }
 };
+const ideaTags = {
+  agents:       { en: "AI Agents",       fa: "ایجنت هوشمند" },
+  rag:          { en: "RAG",             fa: "RAG" },
+  llm:          { en: "LLMs",            fa: "مدل‌های زبانی" },
+  python:       { en: "Python",          fa: "Python" },
+  automation:   { en: "Automation",      fa: "اتوماسیون" },
+  "dev-tools":  { en: "Developer Tools", fa: "ابزار توسعه" },
+  education:    { en: "Learning",        fa: "آموزش" }
+};
+
+const ideasUI = {
+  en: {
+    pageTitle: "Articles",
+    pageSubtitle: "Articles, technical notes, and perspectives on AI and technology.",
+    readMore: "Read Article",
+    back: "All Articles",
+    notFound: "This article wasn't found.",
+    share: "Share",
+    shareTelegram: "Telegram",
+    shareCopy: "Copy Link",
+    shareNative: "More options…",
+    copied: "Link copied",
+    all: "All",
+    filterType: "Type",
+    filterTopic: "Topic",
+    allTopics: "All topics",
+    clear: "Clear filters",
+    empty: "No articles match these filters.",
+    results: (n) => (n === 1 ? "1 result" : `${n} results`),
+    minRead: (n) => `${n} min read`
+  },
+  fa: {
+    pageTitle: "مقالات",
+    pageSubtitle: "مقالات، یادداشت‌های فنی و تحلیل‌های من درباره هوش مصنوعی و تکنولوژی.",
+    readMore: "خواندن مقاله",
+    back: "همه مقاله‌ها",
+    notFound: "این مقاله پیدا نشد.",
+    share: "اشتراک‌گذاری",
+    shareTelegram: "تلگرام",
+    shareCopy: "کپی لینک",
+    shareNative: "گزینه‌های بیشتر…",
+    copied: "لینک کپی شد",
+    all: "همه",
+    filterType: "نوع",
+    filterTopic: "موضوع",
+    allTopics: "همه‌ی موضوع‌ها",
+    clear: "پاک کردن فیلترها",
+    empty: "مقاله‌ای با این فیلترها پیدا نشد.",
+    results: (n) => `${n.toLocaleString("fa-IR")} مورد`,
+    minRead: (n) => `${n.toLocaleString("fa-IR")} دقیقه مطالعه`
+  }
+};
+
+const ideaTypeLabel = (key, lang) => (ideaTypes[key] ? ideaTypes[key][lang] : key);
+const ideaTagLabel = (key, lang) => (ideaTags[key] ? ideaTags[key][lang] : key);
+
+// زمان مطالعه: خودکار از روی تعداد کلمه‌های متن مقاله (بدون فیلد دستی)
+function ideaWordCount(idea, lang) {
+  const blocks = (idea.content && (idea.content[lang] || idea.content.en)) || [];
+  return blocks.reduce((sum, b) => {
+    const t = `${b.heading || ""} ${b.text || ""}`.trim();
+    return sum + (t ? t.split(/\s+/).length : 0);
+  }, 0);
+}
+function ideaReadMinutes(idea, lang) {
+  const wpm = lang === "fa" ? 180 : 220;
+  return Math.max(1, Math.round(ideaWordCount(idea, lang) / wpm));
+}
+// بخش‌های متا: { date, read } برای نمایش با آیکن
+function ideaMetaParts(idea, lang) {
+  return { date: idea.date || "", read: ideasUI[lang].minRead(ideaReadMinutes(idea, lang)) };
+}

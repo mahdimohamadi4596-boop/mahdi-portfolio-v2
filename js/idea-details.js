@@ -42,7 +42,9 @@ const ideaIcons = {
   telegram: `<svg ${ideaIconAttrs}><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`,
   link: `<svg ${ideaIconAttrs}><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>`,
   more: `<svg ${ideaIconAttrs}><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>`,
-  check: `<svg ${ideaIconAttrs}><polyline points="20 6 9 17 4 12"></polyline></svg>`
+  check: `<svg ${ideaIconAttrs}><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+  calendar: `<svg ${ideaIconAttrs}><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>`,
+  clock: `<svg ${ideaIconAttrs}><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>`
 };
 
 // URL دقیق همین Idea (ساختار فعلی idea.html?id=... حفظ میشه)
@@ -229,6 +231,11 @@ function updateIdeaSeo(idea, lang) {
     alternativeHeadline: idea.title[other] || undefined,
     description,
     inLanguage: lang,
+    datePublished: idea.date || undefined,
+    wordCount: ideaWordCount(idea, lang) || undefined,
+    timeRequired: `PT${ideaReadMinutes(idea, lang)}M`,
+    articleSection: idea.type ? ideaTypeLabel(idea.type, lang) : undefined,
+    keywords: (idea.tags || []).map(t => ideaTagLabel(t, lang)).join(", ") || undefined,
     url,
     mainEntityOfPage: url,
     image: new URL((idea.image || IDEA_DEFAULT_IMAGE).replace(/\\/g, "/"), location.href).href,
@@ -239,6 +246,20 @@ function updateIdeaSeo(idea, lang) {
       url: new URL("./", location.href).href
     }
   });
+}
+
+// چیپ‌های زیر توضیح: تاریخ، زمان مطالعه، نوع و تگ‌ها
+function renderIdeaChips(idea, lang) {
+  const m = ideaMetaParts(idea, lang);
+  const meta = [
+    m.date ? `<span class="idea-chip">${ideaIcons.calendar}<span>${esc(m.date)}</span></span>` : "",
+    `<span class="idea-chip">${ideaIcons.clock}<span>${esc(m.read)}</span></span>`
+  ].join("");
+  const pills = [
+    idea.type ? `<span class="idea-tag idea-tag--type">${esc(ideaTypeLabel(idea.type, lang))}</span>` : "",
+    ...(idea.tags || []).map(t => `<span class="idea-tag">${esc(ideaTagLabel(t, lang))}</span>`)
+  ].join("");
+  return `<div class="idea-chips">${meta}${pills}</div>`;
 }
 
 function renderIdeaDetails() {
@@ -270,6 +291,7 @@ function renderIdeaDetails() {
           <a class="pd-back" href="ideas.html">${ui.back}</a>
           <h1 class="pd-title idea-title">${esc(idea.title[lang])}</h1>
           <p class="pd-caption">${esc(idea.description[lang])}</p>
+          ${renderIdeaChips(idea, lang)}
           ${renderIdeaShare(idea, lang, ui, url)}
           ${idea.image ? `<div class="pd-cover idea-cover"><img src="${esc(idea.image)}" alt="${esc(idea.title[lang])}" onerror="this.closest('.idea-cover').remove()"></div>` : ""}
         </div>

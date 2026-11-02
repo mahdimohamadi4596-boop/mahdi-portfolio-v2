@@ -5,7 +5,7 @@ const translations = {
       about: "About",
       projects: "Projects",
       skills: "Skills",
-      ideas: "Ideas",
+      ideas: "Articles",
       contact: "Contact"
     },
     footer: {
@@ -91,7 +91,7 @@ const translations = {
       about: "درباره من",
       projects: "پروژه‌ها",
       skills: "مهارت‌ها",
-      ideas: "ایده‌ها",
+      ideas: "مقالات",
       contact: "تماس"
     },
     footer: {

@@ -525,3 +525,16 @@
     font-size: 90%; /* 14.4px برای گوشی‌های خیلی کوچک */
   }
 }
+
+/* ==========================================================================
+   مقالات: کارت و فیلتر در موبایل
+   ========================================================================== */
+@media (max-width: 560px) {
+  .idea-row { align-items: flex-start; padding: 16px; gap: 14px; }
+  .idea-foot { flex-direction: column; align-items: flex-start; }
+  .idea-toolbar { flex-direction: column; align-items: stretch; }
+  .idea-seg { display: flex; }
+  .idea-seg-btn { flex: 1; padding: 8px 6px; font-size: 0.8rem; }
+  .idea-select-wrap { min-width: 0; width: 100%; }
+  .idea-menu { width: 100%; max-width: 100%; }
+}
