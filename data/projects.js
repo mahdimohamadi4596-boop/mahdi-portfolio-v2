@@ -134,6 +134,91 @@ const projects = [
 
 
   {
+    id: "blubank-rag-assistant",
+    name: "Blubank RAG Assistant",
+    description: {
+      en: "A simple RAG-based assistant that answers questions about Blubank using its official PDF documents.",
+      fa: "یک دستیار پاسخ‌گوی ساده‌ی RAG که به سؤالات درباره‌ی بلو بانک، با استفاده از اسناد رسمی PDF آن، پاسخ می‌دهد."
+    },
+    cover: "assets/images/projects/blubank-rag-assistant/blubank-rag-assistant.png",
+    overview: {
+      en: "Blu Assistant is a mobile-first chat assistant for Blubank. Users ask questions in a chat interface, and the system retrieves the relevant passages from three official Blubank PDF documents (terms and conditions, FAQs, and business cooperation), then generates an answer together with its source.",
+      fa: "بلو دستیار یک دستیار چت موبایل‌محور برای بلو بانک است. کاربر سؤالش را در رابط چت می‌پرسد و سیستم بخش‌های مرتبط را از سه فایل PDF رسمی بلو بانک (شرایط و قوانین، سؤالات متداول و همکاری تجاری) پیدا کرده و پاسخ را همراه با منبعش تولید می‌کند."
+    },
+    problem: {
+      en: "Customers often have to search long documents to find simple answers about terms or cooperation. A general-purpose chatbot may also invent answers that do not exist in the official documents.",
+      fa: "مشتریان معمولاً برای پیدا کردن پاسخ ساده درباره‌ی شرایط یا همکاری باید در اسناد طولانی جست‌وجو کنند. چت‌بات‌های عمومی هم ممکن است پاسخ‌هایی بسازند که در اسناد رسمی وجود ندارد."
+    },
+    solution: {
+      en: "The project uses Retrieval-Augmented Generation (RAG). The PDFs are split into small chunks, converted to embeddings with a local multilingual model (multilingual-e5-small), and stored in ChromaDB. For each question, the most relevant chunks are retrieved and sent to an LLM with strict rules: answer only from the retrieved text, and clearly say when the information is not found.",
+      fa: "این پروژه از روش RAG (تولید پاسخ با کمک بازیابی) استفاده می‌کند. فایل‌های PDF به تکه‌های کوچک تقسیم، با مدل چندزبانه‌ی multilingual-e5-small به بردار تبدیل و در ChromaDB ذخیره می‌شوند. برای هر سؤال، مرتبط‌ترین تکه‌ها پیدا شده و همراه با قوانین مشخص به مدل زبانی فرستاده می‌شوند: فقط بر اساس همان متن پاسخ بده و اگر اطلاعات نبود، صریحاً اعلام کن."
+    },
+    features: {
+      en: [
+        "Answers grounded in official Blubank documents",
+        "Source (file and page) shown for each answer",
+        "Conversation context from recent questions",
+        "Mobile-first chat interface with glassmorphism design",
+        "Animated splash screen",
+        "Persian (RTL) support with bold text rendering",
+        "Local embedding model, no separate embedding API",
+        "Easy-to-change settings for chunk size, retrieval count and model"
+      ],
+      fa: [
+        "پاسخ بر اساس اسناد رسمی بلو بانک",
+        "نمایش منبع (فایل و صفحه) برای هر پاسخ",
+        "حفظ زمینه‌ی گفتگو با سؤال‌های اخیر",
+        "رابط چت موبایل‌محور با طراحی شیشه‌ای",
+        "صفحه‌ی ورودی انیمیشنی",
+        "پشتیبانی کامل از فارسی و راست‌به‌چپ",
+        "مدل embedding محلی، بدون نیاز به API جداگانه",
+        "تنظیمات قابل تغییر برای اندازه‌ی تکه، تعداد نتایج و مدل"
+      ]
+    },
+    tech: [
+      "Python",
+      "FastAPI",
+      "RAG",
+      "ChromaDB",
+      "Sentence Transformers",
+      "multilingual-e5-small",
+      "OpenRouter",
+      "PyMuPDF",
+      "JavaScript",
+      "CSS"
+    ],
+    architecture: {
+      en: [
+        "PDF documents are extracted to text with PyMuPDF",
+        "The text is split into overlapping chunks, each with its source file and page",
+        "Chunks are embedded with multilingual-e5-small and stored in ChromaDB",
+        "The user's question is embedded and the closest chunks are retrieved",
+        "Recent user questions and the retrieved text form the prompt for the LLM",
+        "The FastAPI endpoint returns the answer together with its sources",
+        "The frontend shows the answer and the sources in a chat interface"
+      ],
+      fa: [
+        "متن اسناد PDF با PyMuPDF استخراج می‌شود",
+        "متن به تکه‌های هم‌پوشان تقسیم می‌شود و هر تکه منبع و صفحه‌اش را دارد",
+        "تکه‌ها با multilingual-e5-small به بردار تبدیل و در ChromaDB ذخیره می‌شوند",
+        "سؤال کاربر به بردار تبدیل و نزدیک‌ترین تکه‌ها پیدا می‌شوند",
+        "سؤال‌های اخیر کاربر و متن بازیابی‌شده، prompt مدل زبانی را می‌سازند",
+        "endpoint با FastAPI پاسخ را همراه با منابع برمی‌گرداند",
+        "فرانت پاسخ و منابع را در رابط چت نمایش می‌دهد"
+      ]
+    },
+    gallery: [
+      "assets/images/projects/blubank-rag-assistant/Bloo-1.png",
+      "assets/images/projects/blubank-rag-assistant/Bloo-2.png",
+      "assets/images/projects/blubank-rag-assistant/Bloo-3.png",
+    ],
+    github: "",
+    demo: ""
+  },
+
+
+
+  {
     id: "ai-file-agent",
     name: "AI File Management Agent",
     description: {
