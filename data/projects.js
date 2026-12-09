@@ -217,6 +217,102 @@ const projects = [
   },
 
 
+      {
+    id: "nexora-ecommerce",
+    name: "NEXORA E-Commerce",
+    description: {
+      en: "A full-stack demo e-commerce store for computer accessories, built with vanilla JavaScript on the frontend and FastAPI with SQLite on the backend.",
+      fa: "یک فروشگاه نمایشی کامل برای لوازم جانبی کامپیوتر؛ با فرانت‌اند JavaScript خالص و بک‌اند FastAPI همراه با SQLite."
+    },
+    cover: "assets/images/projects/nexora-ecommerce/nexora-ecommerce-banner.webp",
+    overview: {
+      en: "NEXORA is a complete e-commerce demo for computer accessories, covering 100 products across 9 categories. The storefront is built with pure HTML, CSS and JavaScript (ES Modules) and is fully responsive for mobile and desktop. The FastAPI and SQLite backend provides the catalog, search and filtering, authentication, cart, orders with simulated payment, order tracking and account management. All payments are simulated and no real transactions take place.",
+      fa: "NEXORA یک فروشگاه نمایشی کامل برای لوازم جانبی کامپیوتر است که ۱۰۰ محصول در ۹ دسته را پوشش می‌دهد. رابط کاربری با HTML، CSS و JavaScript (ES Modules) ساخته شده و برای موبایل و دسکتاپ ریسپانسیو است. بک‌اند با FastAPI و SQLite کاتالوگ، جستجو و فیلتر، احراز هویت، سبد خرید، سفارش با پرداخت نمایشی، پیگیری سفارش و مدیریت حساب کاربری را ارائه می‌دهد. همه پرداخت‌ها نمایشی هستند و هیچ تراکنش واقعی انجام نمی‌شود."
+    },
+    problem: {
+      en: "Many learning and portfolio projects stop at static pages, without real data flow, authentication or a complete purchase workflow. A realistic store needs server-side filtering, cart persistence across devices, merging of guest carts after login, simulated payment outcomes and secure password storage.",
+      fa: "بسیاری از پروژه‌های آموزشی و نمونه کار در حد صفحات ایستا می‌مانند و جریان واقعی داده، احراز هویت یا یک مسیر خرید کامل را ندارند. یک فروشگاه واقعی‌نما نیازمند فیلتر روی سرور، ذخیره سبد بین دستگاه‌ها، ادغام سبد مهمان بعد از ورود، شبیه‌سازی نتیجه پرداخت و ذخیره امن رمز عبور است."
+    },
+    solution: {
+      en: "The frontend and backend are cleanly separated. Product data is seeded from JSON into a relational database and exposed through REST APIs. Filtering, sorting and pagination run on the server. Passwords are hashed with bcrypt and sessions use tokens stored in the database. Signed-in users keep their cart on the server, while guests use local storage and their cart is merged after login.",
+      fa: "فرانت‌اند و بک‌اند کاملاً از هم جدا هستند. داده محصولات از JSON به یک پایگاه داده رابطه‌ای منتقل و از طریق APIهای REST ارائه می‌شود. فیلتر، مرتب‌سازی و صفحه‌بندی روی سرور انجام می‌شوند. رمز عبور با bcrypt هش می‌شود و نشست‌ها با توکن در دیتابیس نگهداری می‌شوند. کاربر وارد شده سبدش را روی سرور دارد، در حالی که مهمان از localStorage استفاده می‌کند و سبدش بعد از ورود ادغام می‌شود."
+    },
+    features: {
+      en: [
+        "Catalog of 100 products across 9 categories",
+        "Server-side filtering, sorting, search and pagination",
+        "Product pages with specifications, sellers, reviews and a value chart",
+        "Comparison of up to three products",
+        "Cart stored on the server with promo code validation",
+        "Guest cart merged into the account after login",
+        "Checkout with simulated payment outcomes and unique tracking codes",
+        "Order tracking with live status and cancellation",
+        "Account management: profile, addresses, accessibility settings and favorites",
+        "Skeleton loading states and responsive design for mobile and desktop"
+      ],
+      fa: [
+        "کاتالوگ ۱۰۰ محصول در ۹ دسته",
+        "فیلتر، مرتب‌سازی، جستجو و صفحه‌بندی روی سرور",
+        "صفحه جزئیات محصول با مشخصات فنی، فروشندگان، نظرات و نمودار ارزش خرید",
+        "مقایسه تا سه محصول",
+        "سبد خرید با ذخیره روی سرور و اعتبارسنجی کد تخفیف",
+        "ادغام سبد مهمان با حساب کاربری بعد از ورود",
+        "تسویه‌حساب با پرداخت نمایشی و کد پیگیری یکتا",
+        "پیگیری سفارش با وضعیت زنده و امکان لغو",
+        "مدیریت حساب: پروفایل، آدرس‌ها، تنظیمات دسترس‌پذیری و علاقه‌مندی‌ها",
+        "نمایش اسکلتون هنگام بارگذاری و طراحی ریسپانسیو"
+      ]
+    },
+    tech: [
+      "JavaScript (ES Modules)",
+      "HTML",
+      "CSS",
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "SQLite",
+      "Pydantic",
+      "bcrypt",
+      "REST API",
+      "Responsive Design"
+    ],
+    architecture: {
+      en: [
+        "The frontend loads catalog, banner, promotion and review data from REST endpoints through a shared API client",
+        "FastAPI routers handle catalog, content, authentication, cart, orders and account requests",
+        "Authenticated requests send a bearer token that is validated against the sessions table",
+        "Filters and sorting are translated into SQLAlchemy queries on the server",
+        "Cart and orders are stored in SQLite, and totals and promo discounts are calculated on the server",
+        "Order status is derived from the creation time and returned with each response",
+        "The frontend renders each page from the returned data using a hash-based router"
+      ],
+      fa: [
+        "فرانت‌اند داده کاتالوگ، بنرها، تخفیف‌ها و نظرات را از طریق یک لایه ارتباطی مشترک با REST API می‌خواند",
+        "روترهای FastAPI درخواست‌های کاتالوگ، محتوا، احراز هویت، سبد، سفارش و حساب را مدیریت می‌کنند",
+        "درخواست‌های احراز شده توکنی می‌فرستند که با جدول نشست‌ها اعتبارسنجی می‌شود",
+        "فیلتر و مرتب‌سازی به کوئری‌های SQLAlchemy روی سرور تبدیل می‌شوند",
+        "سبد و سفارش در SQLite نگهداری می‌شوند و جمع کل و تخفیف روی سرور محاسبه می‌شوند",
+        "وضعیت سفارش بر اساس زمان ثبت محاسبه و همراه هر پاسخ برگردانده می‌شود",
+        "فرانت‌اند هر صفحه را با داده دریافتی و روتر مبتنی بر هش نمایش می‌دهد"
+      ]
+    },
+    gallery: [
+      "assets/images/projects/nexora-ecommerce/NEXORA1.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA2.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA3.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA4.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA5.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA6.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA7.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA8.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA9.webp",
+      "assets/images/projects/nexora-ecommerce/NEXORA10.webp"
+    ],
+    github: "",
+    demo: ""
+  },
+
+
 
   {
     id: "ai-file-agent",
