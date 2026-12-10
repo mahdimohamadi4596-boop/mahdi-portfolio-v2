@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA - Morph Story 14s 16:9</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    background: radial-gradient(ellipse at 50% 0%, #0d1630, #070b1a 70%);
+    overflow: hidden;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #tag {
+    position: absolute; left: 0; right: 0; top: 72%;
+    text-align: center;
+    direction: ltr;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: calc(min(100vw, 177.78vh) * 0.024);
+    letter-spacing: .32em;
+    color: #94a3b8;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="tag">Smart Showroom</div>
+</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const tagEl = document.getElementById('tag');
+
+  const N = 240;             // particles (the single NEXORA object)
+  const LOOP = 14;           // seconds
+  const D = 0.9;             // transition duration (s)
+  const LINK = 46;           // max distance for drawing lines between neighbours
+
+  // ---------- geometry helpers (logical space 1600 x 900) ----------
+  function circlePoly(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      pts.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
+    }
+    return pts;
+  }
+  function rectPoly(x, y, w, h) {
+    return [{x, y}, {x: x + w, y}, {x: x + w, y: y + h}, {x, y: y + h}];
+  }
+  function sampleLoop(poly, n) {
+    const segs = [];
+    let total = 0;
+    for (let j = 0; j < poly.length; j++) {
+      const a = poly[j], b = poly[(j + 1) % poly.length];
+      const L = Math.hypot(b.x - a.x, b.y - a.y);
+      segs.push({ a, b, L, start: total });
+      total += L;
+    }
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const d = (i / n) * total;
+      let s = segs[segs.length - 1];
+      for (const sg of segs) {
+        if (d >= sg.start && d < sg.start + sg.L) { s = sg; break; }
+      }
+      const p = s.L === 0 ? 0 : (d - s.start) / s.L;
+      out.push({ x: s.a.x + (s.b.x - s.a.x) * p, y: s.a.y + (s.b.y - s.a.y) * p });
+    }
+    return out;
+  }
+
+  const C = (cx, cy, r) => n => sampleLoop(circlePoly(cx, cy, r), n);
+  const R = (x, y, w, h) => n => sampleLoop(rectPoly(x, y, w, h), n);
+  const P = poly => n => sampleLoop(poly, n);
+  const G = (...fns) => n => {
+    const out = [];
+    const each = Math.floor(n / fns.length);
+    fns.forEach((f, i) => {
+      const k = i === fns.length - 1 ? n - each * (fns.length - 1) : each;
+      out.push(...f(k));
+    });
+    return out;
+  };
+
+  // Rocket outline (centred around x=800)
+  const rocketPoly = [
+    {x: 800, y: 300}, {x: 832, y: 380}, {x: 832, y: 530}, {x: 862, y: 580},
+    {x: 832, y: 562}, {x: 800, y: 585}, {x: 768, y: 562}, {x: 738, y: 580},
+    {x: 768, y: 530}, {x: 768, y: 380}
+  ];
+  const rocketMoved = (dx, dy) => rocketPoly.map(p => ({x: p.x + dx, y: p.y + dy}));
+  const checkPoly = [{x: 1224, y: 600}, {x: 1244, y: 620}, {x: 1278, y: 580}];
+  const bodyPoly = [{x: 270, y: 560}, {x: 270, y: 470}, {x: 300, y: 440}, {x: 360, y: 440}, {x: 390, y: 470}, {x: 390, y: 560}];
+
+  // ---------- NEXORA wordmark points, sampled from rendered text ----------
+  function wordmarkPoints() {
+    const off = document.createElement('canvas');
+    off.width = 1600; off.height = 900;
+    const c = off.getContext('2d');
+    c.fillStyle = '#fff';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = '900 230px "Arial Black", Impact, "Segoe UI", sans-serif';
+    c.fillText('NEXORA', 800, 420);
+    const data = c.getImageData(0, 0, 1600, 900).data;
+    const pts = [];
+    for (let y = 0; y < 900; y += 5) {
+      for (let x = 0; x < 1600; x += 5) {
+        if (data[(y * 1600 + x) * 4 + 3] > 128) pts.push({ x, y });
+      }
+    }
+    if (pts.length === 0) return sampleLoop(rectPoly(500, 360, 600, 120), N);
+    pts.sort((a, b) => a.x - b.x || a.y - b.y);
+    const out = [];
+    const step = pts.length / N;
+    for (let i = 0; i < N; i++) out.push(pts[Math.floor(i * step)]);
+    return out;
+  }
+  const WORDMARK = wordmarkPoints();
+
+  // ---------- states of the one object ----------
+  const SPECS = [
+    // 0: a single point of light
+    [[1, C(800, 450, 6)]],
+    // 1: the phone appears
+    [[3, R(725, 305, 150, 290)], [1, R(750, 330, 100, 240)]],
+    // 2: AI leaves the phone, a human appears on the left
+    [[2, G(C(330, 380, 36), P(bodyPoly))], [1, C(520, 420, 44)], [2, R(655, 335, 130, 230)]],
+    // 3: everything gathers into a bank card
+    [[4, R(620, 337, 360, 226)], [1, R(660, 410, 70, 50)], [1, C(900, 500, 20)]],
+    // 4: card breaks into coins that pour out
+    [[1, C(720, 400, 30)], [1, C(800, 400, 30)], [1, C(880, 400, 30)],
+     [1, C(720, 470, 30)], [1, C(800, 470, 30)], [1, C(880, 470, 30)]],
+    // 5: coins pile up at the bottom
+    [[1, C(700, 750, 34)], [1, C(800, 750, 34)], [1, C(900, 750, 34)],
+     [1, C(750, 700, 34)], [1, C(850, 700, 34)], [1, C(800, 650, 34)]],
+    // 6: the coin pile lifts into a rocket with a package underneath
+    [[3, P(rocketPoly)], [1, R(772, 612, 56, 56)]],
+    // 7: the rocket flies to the right, carrying the package
+    [[3, P(rocketMoved(450, -70))], [1, R(1222, 542, 56, 56)]],
+    // 8: package is dropped on the pad, a check mark appears
+    [[2, C(1250, 520, 60)], [1, P(checkPoly)], [1, R(1222, 686, 56, 56)], [1, R(1160, 748, 180, 8)]],
+    // 9: the particles form the NEXORA wordmark
+    [[1, n => WORDMARK.slice(0, n)]],
+    // 10: everything collapses back into a point
+    [[1, C(800, 450, 2)]]
+  ];
+
+  // Times at which each state becomes the target (seconds in the loop)
+  const TIMES = [0, 1.2, 2.2, 3.4, 4.6, 5.8, 6.8, 8.0, 8.9, 10.0, 12.8];
+  const ALPHA = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0];
+  const GOLD  = [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0];
+
+  function build(spec) {
+    const total = spec.reduce((s, x) => s + x[0], 0);
+    let used = 0;
+    const out = [];
+    spec.forEach((s, i) => {
+      const n = i === spec.length - 1 ? N - used : Math.round(N * s[0] / total);
+      used += n;
+      out.push(...s[1](n));
+    });
+    return out;
+  }
+  const STATES = SPECS.map(build);
+
+  // ---------- helpers ----------
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp01((t - a) / (b - a));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+  const CYAN = [34, 211, 238];
+  const VIOLET = [139, 92, 246];
+  const GOLD_C = [251, 191, 36];
+
+  const pts = STATES[0].map(p => ({ x: p.x, y: p.y }));
+
+  // ---------- resize (keep 16:9 letterbox) ----------
+  let scale = 1, offX = 0, offY = 0;
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    scale = Math.min(w / 1600, h / 900) * dpr;
+    offX = (canvas.width - 1600 * scale) / 2;
+    offY = (canvas.height - 900 * scale) / 2;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ---------- animation ----------
+  const T0 = performance.now();
+
+  function frame(now) {
+    const t = ((now - T0) / 1000) % LOOP;
+
+    let k = 0;
+    for (let i = 0; i < TIMES.length; i++) if (t >= TIMES[i]) k = i;
+    const prev = k === 0 ? TIMES.length - 1 : k - 1;
+    const p = ease(seg(t, TIMES[k], TIMES[k] + D));
+
+    const A = lerp(ALPHA[prev], ALPHA[k], p);
+    const G_ = lerp(GOLD[prev], GOLD[k], p);
+
+    for (let i = 0; i < N; i++) {
+      const a = STATES[prev][i], b = STATES[k][i];
+      pts[i].x = lerp(a.x, b.x, p) + Math.sin(t * 1.6 + i * 0.7) * 1.2;
+      pts[i].y = lerp(a.y, b.y, p) + Math.cos(t * 1.3 + i * 0.9) * 1.2;
+    }
+
+    // "Smart Showroom" label: appears after the wordmark forms, leaves before the collapse
+    const tagIn = seg(t, 10.8, 11.5) * (1 - seg(t, 12.5, 12.9));
+    tagEl.style.opacity = tagIn;
+    tagEl.style.transform = `translateY(${(1 - tagIn) * 10}px)`;
+
+    ctx.setTransform(scale, 0, 0, scale, offX, offY);
+    ctx.clearRect(-offX / scale, -offY / scale, canvas.width / scale, canvas.height / scale);
+
+    // Lines between neighbouring particles
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < N - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < LINK) {
+        const alpha = (1 - d / LINK) * 0.45 * A;
+        ctx.strokeStyle = `rgba(${CYAN[0]},${CYAN[1]},${CYAN[2]},${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+
+    // Particles
+    for (let i = 0; i < N; i++) {
+      const pt = pts[i];
+      const base = i % 4 === 0 ? VIOLET : CYAN;
+      const r = lerp(base[0], GOLD_C[0], G_) | 0;
+      const g = lerp(base[1], GOLD_C[1], G_) | 0;
+      const b = lerp(base[2], GOLD_C[2], G_) | 0;
+      ctx.fillStyle = `rgba(${r},${g},${b},${(0.95 * A).toFixed(3)})`;
+      ctx.shadowColor = `rgba(${r},${g},${b},${(0.8 * A).toFixed(3)})`;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
