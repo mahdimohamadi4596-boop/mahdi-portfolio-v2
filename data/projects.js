@@ -308,8 +308,8 @@ const projects = [
       "assets/images/projects/nexora-ecommerce/NEXORA9.webp",
       "assets/images/projects/nexora-ecommerce/NEXORA10.webp"
     ],
-    github: "",
-    demo: ""
+    github: "https://github.com/mahdimohamadi4596-boop/NEXORA",
+    demo: "https://mahdimohamadi4596-boop.github.io/NEXORA/"
   },
 
 
